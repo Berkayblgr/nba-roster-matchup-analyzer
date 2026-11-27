@@ -1,6 +1,5 @@
 package nba.model;
 
-import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -12,7 +11,6 @@ class PlayerTest {
     }
 
     @Test
-    @DisplayName("Should create Player with valid stats and return correct getter values")
     void shouldCreatePlayerWithValidStats() {
         // Arrange
         Player player = createDefaultPlayer();
@@ -31,7 +29,6 @@ class PlayerTest {
     }
 
     @Test
-    @DisplayName("Should calculate exact base impact score when FG% is at league average (46.0%)")
     void shouldCalculateBaseImpactScoreAtLeagueAverageFgPct() {
         // Arrange
         Player player = createDefaultPlayer();
@@ -44,7 +41,6 @@ class PlayerTest {
     }
 
     @Test
-    @DisplayName("Should boost impact score for high FG% and penalize for low FG%")
     void shouldAdjustImpactScoreBasedOnShootingEfficiency() {
         // Arrange
         Player efficientPlayer = new Player("Tyrese Maxey", 25, "G", 20.0, 10.0, 10.0, 2.0, 1.0, 2.0, 56.0);
@@ -62,7 +58,6 @@ class PlayerTest {
     }
 
     @Test
-    @DisplayName("Should throw IllegalArgumentException when any box-score stat is negative")
     void shouldThrowExceptionWhenStatIsNegative() {
         // Arrange
         Player player = createDefaultPlayer();
@@ -75,21 +70,18 @@ class PlayerTest {
     }
 
     @Test
-    @DisplayName("Should throw IllegalArgumentException when FG% is below 0 or above 100")
     void shouldThrowExceptionWhenFgPctIsOutOfBounds() {
         assertThrows(IllegalArgumentException.class, () -> new Player("Victor Wembanyama", 22, "C", 20, 10, 10, 2, 1, 2, -1.0));
         assertThrows(IllegalArgumentException.class, () -> new Player("Victor Wembanyama", 22, "C", 20, 10, 10, 2, 1, 2, 101.0));
     }
 
     @Test
-    @DisplayName("Should throw IllegalArgumentException when position is null or blank")
     void shouldThrowExceptionWhenPositionIsNullOrBlank() {
         assertThrows(IllegalArgumentException.class, () -> new Player("Cooper Flag", 20, null, 20, 10, 10, 2, 1, 2, 46 ));
         assertThrows(IllegalArgumentException.class, () -> new Player("Cooper Flag", 20, "", 20, 10, 10, 2, 1, 2, 46 ));
     }
 
     @Test
-    @DisplayName("Should format role summary with position and calculated impact score")
     void shouldReturnFormattedRoleSummary() {
         // Arrange
         Player player = createDefaultPlayer();
@@ -104,7 +96,6 @@ class PlayerTest {
     }
 
     @Test
-    @DisplayName("Should format toString with all player statistics and impact score")
     void shouldReturnFormattedToString() {
         Player player = createDefaultPlayer();
         String str = player.toString();

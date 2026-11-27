@@ -2,7 +2,6 @@ package nba.prediction;
 
 import nba.model.Coach;
 import nba.model.Team;
-import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -16,12 +15,48 @@ class MatchPredictionResultTest {
         return new Team("Golden State Warriors", "GSW", createDefaultCoach());
     }
 
-/*
     @Test
-    @DisplayName("")
-    void test1 {
-        MatchPredictionResult m = new MatchPredictionResult(createDefaultTeam(), 65.5, Stra)
+    void shouldCreateResultWithValidData() {
+        Team team = createDefaultTeam();
+        MatchPredictionResult result = new MatchPredictionResult(team, 65.6, "Some summary");
+
+        assertSame(team, result.getPredictedWinner());
+        assertEquals(65.6, result.getWinProbability(), 0.01);
+        assertEquals("Some summary", result.getAnalysisSummary());
     }
 
-*/
+    @Test
+    void shouldThrowExceptionWhenPredictedWinnerIsNull() {
+        assertThrows(IllegalArgumentException.class, () -> new MatchPredictionResult(null, 65.5, "Some summary"));
+    }
+
+    @Test
+    void shouldThrowExceptionWhenWinProbabilityIsOutOfBounds() {
+        assertThrows(IllegalArgumentException.class,
+                () -> new MatchPredictionResult(createDefaultTeam(), -0.1, "Some summary"));
+        assertThrows(IllegalArgumentException.class,
+                () -> new MatchPredictionResult(createDefaultTeam(), 100.1, "Some summary"));
+    }
+
+    @Test
+    void shouldThrowExceptionWhenWinProbabilityIsNaN() {
+        assertThrows(IllegalArgumentException.class,
+                () -> new MatchPredictionResult(createDefaultTeam(), Double.NaN, "Some summary"));
+    }
+
+    @Test
+    void shouldAcceptBoundaryValuesForWinProbability() {
+        MatchPredictionResult minProbabilityResult = new MatchPredictionResult(createDefaultTeam(), 0.0, "Some summary");
+        MatchPredictionResult maxProbabilityResult = new MatchPredictionResult(createDefaultTeam(), 100.0, "Some summary");
+
+        assertEquals(0.0, minProbabilityResult.getWinProbability(), 0.01);
+        assertEquals(100.0, maxProbabilityResult.getWinProbability(), 0.01);
+    }
+
+
+    @Test
+    void shouldThrowExceptionWhenAnalysisSummaryIsNullOrBlank() {
+        assertThrows(IllegalArgumentException.class, () -> new MatchPredictionResult(createDefaultTeam(), 40.0, null));
+        assertThrows(IllegalArgumentException.class, () -> new MatchPredictionResult(createDefaultTeam(), 40.0, " "));
+    }
 }
