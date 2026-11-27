@@ -1,8 +1,10 @@
 # NBA Roster & Matchup Analyzer
 
+[![Build](https://github.com/Berkayblgr/nba-roster-matchup-analyzer/actions/workflows/build.yml/badge.svg)](https://github.com/Berkayblgr/nba-roster-matchup-analyzer/actions/workflows/build.yml)
+
 A zero-dependency Java console application that fetches live NBA rosters, head coach names, injury statuses, and per-game player statistics from ESPN's public endpoints to analyze player impact and simulate matchup win probabilities using a heuristic rating model.
 
-Built with pure Java (`java.net.http.HttpClient`, `CompletableFuture`, custom JSON parsing) and core Object-Oriented Programming (OOP) principles without external runtime libraries or build frameworks.
+Built with pure Java (`java.net.http.HttpClient`, `CompletableFuture`, custom JSON parsing) and core Object-Oriented Programming (OOP) principles without external runtime libraries. Maven is used for building and testing (JUnit 5 is the only, test-scoped dependency), and every push is verified by GitHub Actions CI.
 
 ---
 
@@ -14,7 +16,7 @@ Built with pure Java (`java.net.http.HttpClient`, `CompletableFuture`, custom JS
 - **Strategy Pattern & Polymorphism (`nba.prediction`):** `Predictable` defines a common contract implemented by `RegularSeasonPredictor` and `PlayoffPredictor`, selected dynamically at runtime in `ConsoleMenu`.
 - **Modern Java Record & Timezone Conversion (`nba.model`, `nba.network`):** Immutable `ScheduledMatch` record represents daily games fetched from ESPN's live scoreboard, converting UTC tip-off times automatically to Berlin local time (CET/CEST) via `java.time`.
 - **Asynchronous Networking & Resilience (`nba.network`):** `NbaApiClient` dispatches non-blocking per-athlete HTTP requests concurrently via `CompletableFuture`, caches live `Team` instances in memory, and falls back to clearly labeled `[OFFLINE SAMPLE]` rosters and matchups if network connectivity is unavailable.
-- **Automated Unit Testing (`test/nba`):** JUnit 5 test suite covering the `nba.model` and `nba.iterator` packages (constructor validation, boundary values, defensive copying immutability, custom iterator traversal, and rotational impact rating math).
+- **Automated Unit Testing & CI (`src/test/java`):** JUnit 5 test suite run via Maven on every push with GitHub Actions, covering the `nba.model`, `nba.iterator`, and `nba.prediction` packages (constructor validation, boundary values, defensive copying immutability, custom iterator traversal, and rotational impact rating math).
 
 ```mermaid
 classDiagram
@@ -187,39 +189,48 @@ Power Breakdown  : GSW (Home, +2,2 Court Bonus): 39,31 rating vs NOP (Away): 30,
 
 ```text
 nba-roster-matchup-analyzer/
+├── .github/
+│   └── workflows/
+│       └── build.yml
 ├── .gitignore
+├── pom.xml
 ├── README.md
-├── src/
-│   ├── Main.java
-│   └── nba/
-│       ├── iterator/
-│       │   └── PlayerIterator.java
-│       ├── model/
-│       │   ├── Person.java
-│       │   ├── Player.java
-│       │   ├── Coach.java
-│       │   ├── Team.java
-│       │   └── ScheduledMatch.java
-│       ├── network/
-│       │   ├── NbaApiClient.java
-│       │   └── SimpleJsonParser.java
-│       ├── prediction/
-│       │   ├── Predictable.java
-│       │   ├── MatchPredictionResult.java
-│       │   ├── RegularSeasonPredictor.java
-│       │   └── PlayoffPredictor.java
-│       └── ui/
-│           └── ConsoleMenu.java
-└── test/
-    └── nba/
-        ├── iterator/
-        │   └── PlayerIteratorTest.java
-        └── model/
-            ├── PersonTest.java
-            ├── PlayerTest.java
-            ├── CoachTest.java
-            ├── TeamTest.java
-            └── ScheduledMatchTest.java
+└── src/
+    ├── main/
+    │   └── java/
+    │       ├── Main.java
+    │       └── nba/
+    │           ├── iterator/
+    │           │   └── PlayerIterator.java
+    │           ├── model/
+    │           │   ├── Person.java
+    │           │   ├── Player.java
+    │           │   ├── Coach.java
+    │           │   ├── Team.java
+    │           │   └── ScheduledMatch.java
+    │           ├── network/
+    │           │   ├── NbaApiClient.java
+    │           │   └── SimpleJsonParser.java
+    │           ├── prediction/
+    │           │   ├── Predictable.java
+    │           │   ├── MatchPredictionResult.java
+    │           │   ├── RegularSeasonPredictor.java
+    │           │   └── PlayoffPredictor.java
+    │           └── ui/
+    │               └── ConsoleMenu.java
+    └── test/
+        └── java/
+            └── nba/
+                ├── iterator/
+                │   └── PlayerIteratorTest.java
+                ├── model/
+                │   ├── PersonTest.java
+                │   ├── PlayerTest.java
+                │   ├── CoachTest.java
+                │   ├── TeamTest.java
+                │   └── ScheduledMatchTest.java
+                └── prediction/
+                    └── MatchPredictionResultTest.java
 ```
 
 ---
@@ -228,15 +239,17 @@ nba-roster-matchup-analyzer/
 
 ### Prerequisites
 - **Java JDK 21+** (developed and tested on JDK 25)
+- **Apache Maven 3.9+** (or use the version bundled with IntelliJ IDEA)
 - Internet connection for live ESPN NBA stats (automatically falls back to offline rosters if offline)
 
-### Run in IntelliJ IDEA
-1. Open the project folder in IntelliJ IDEA.
-2. Open `src/Main.java` and click **Run (`▶`)**.
-3. To run the automated unit test suite, right-click the `test` directory and select **Run 'All Tests' (`▶▶`)**.
-
-### Run via Terminal
+### Build, Test & Run via Terminal
 ```bash
-javac -d out src/Main.java src/nba/iterator/*.java src/nba/model/*.java src/nba/network/*.java src/nba/prediction/*.java src/nba/ui/*.java
-java -cp out Main
+mvn test                                              # run the JUnit 5 test suite
+mvn package                                           # compile, test and build the JAR
+java -jar target/nba-roster-matchup-analyzer-1.0.0.jar
 ```
+
+### Run in IntelliJ IDEA
+1. Open the project folder in IntelliJ IDEA. It is detected as a Maven project via `pom.xml`.
+2. Open `src/main/java/Main.java` and click **Run (`▶`)**.
+3. To run the tests, right-click `src/test/java` and select **Run 'All Tests' (`▶▶`)**, or run `mvn test` from the Maven tool window.
