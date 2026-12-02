@@ -8,9 +8,11 @@ class TeamTest {
     private Coach createDefaultCoach() {
         return new Coach("Steve Kerr", 59, "Motion Offense", 5.0);
     }
+
     private Team createDefaultTeam() {
         return new Team("Golden State Warriors", "GSW", createDefaultCoach());
     }
+
     private Player createDefaultPlayer() {
         return new Player("Luka Doncic", 27, "G", 20.0, 10.0, 10.0, 2.0, 1.0, 2.0, 46.0);
     }
@@ -75,6 +77,7 @@ class TeamTest {
     @Test
     void shouldReturnZeroPowerWhenRosterIsEmpty() {
         Team team = createDefaultTeam();
+
         assertEquals(0.0, team.calculateTeamPower(), 0.0001);
     }
 
@@ -112,5 +115,42 @@ class TeamTest {
         double actualTeamPower = team.calculateTeamPower();
 
         assertEquals(50.5, actualTeamPower, 0.0001);
+    }
+
+    @Test
+    void shouldWeightStartersHigherThanBenchPlayers() {
+        Player player1 = new Player("Luka Doncic", 25, "G", 10, 0, 0, 0, 0, 0, 46.0);
+        Player player2 = new Player("LeBron James", 25, "F", 10, 0, 0, 0, 0, 0, 46.0);
+        Player player3 = new Player("Kevin Durant", 25, "F", 10, 0, 0, 0, 0, 0, 46.0);
+        Player player4 = new Player("Alperen Sengün", 25, "C", 10, 0, 0, 0, 0, 0, 46.0);
+        Player player5 = new Player("Nikola Jokic", 25, "C", 10, 0, 0, 0, 0, 0, 46.0);
+        Player player6 = new Player("Klay Thompson", 25, "G", 4, 0, 0, 0, 0, 0, 46.0);
+
+        Team team = createDefaultTeam();
+
+        team.addPlayer(player1);
+        team.addPlayer(player2);
+        team.addPlayer(player3);
+        team.addPlayer(player4);
+        team.addPlayer(player5);
+        team.addPlayer(player6);
+
+        double actualTeamPower = team.calculateTeamPower();
+
+        assertEquals(62.4 / 6.6 + 5.0, actualTeamPower, 0.00001);
+    }
+
+    @Test
+    void shouldIgnorePlayersBeyondTopEightRotation() {
+        Team team = createDefaultTeam();
+        for (int i = 1; i <= 8; i++) {
+            team.addPlayer(new Player("Player " + i, 25, "G", 10, 0, 0, 0, 0, 0, 46.0));
+        }
+        double powerWithEightPlayers = team.calculateTeamPower();
+
+        team.addPlayer(new Player("Player 9", 25, "F", 1, 0, 0, 0, 0, 0, 46.0));
+        double powerWithNinePlayers = team.calculateTeamPower();
+
+        assertEquals(powerWithEightPlayers, powerWithNinePlayers, 0.00001);
     }
 }
