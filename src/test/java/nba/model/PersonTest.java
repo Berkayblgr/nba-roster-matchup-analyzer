@@ -18,7 +18,6 @@ class PersonTest {
 
     @Test
     void shouldCreatePersonWithValidNameAndAge() {
-
         Person person = new TestPerson("Berkay Bulgur", 24);
 
         assertEquals("Berkay Bulgur", person.getName());
@@ -35,41 +34,41 @@ class PersonTest {
     void shouldThrowExceptionWhenAgeIsOutOfBounds() {
         assertThrows(IllegalArgumentException.class, () -> new TestPerson("Berkay Bulgur", 101));
         assertThrows(IllegalArgumentException.class, () -> new TestPerson("Berkay Bulgur", 17));
-        assertThrows(IllegalArgumentException.class, () -> new TestPerson("Berkay Bulgur", -3));
+    }
 
+    @Test
+    void shouldAcceptBoundaryValuesForAge() {
+        Person minAgePerson = new TestPerson("Berkay Bulgur", 18);
+        Person maxAgePerson = new TestPerson("Kaan Kural", 100);
+
+        assertEquals(18, minAgePerson.getAge());
+        assertEquals(100, maxAgePerson.getAge());
     }
 
     @Test
     void shouldReturnFormattedToString() {
-        // Arrange
         Person person = new TestPerson("Berkay Bulgur", 24);
 
-        // Act
         String actualString = person.toString();
 
-        // Assert
-        assertEquals("Berkay Bulgur (24 years old)",  actualString);
+        assertEquals("Berkay Bulgur (24 years old)", actualString);
     }
 
     @Test
     void shouldBeEqualWhenNameAndAgeAreSame() {
-        // Arrange
         Person person1 = new TestPerson("Berkay Bulgur", 24);
         Person person2 = new TestPerson("Berkay Bulgur", 24);
 
-        // Assert
         assertEquals(person1, person2);
         assertEquals(person1.hashCode(), person2.hashCode());
     }
 
     @Test
     void shouldNotBeEqualWhenNameOrAgeDiffers() {
-        // Arrange
         Person person = new TestPerson("Berkay Bulgur", 24);
         Person personSameNameDiffAge = new TestPerson("Berkay Bulgur", 25);
         Person personSameAgeDiffName = new TestPerson("Alperen Sengün", 24);
 
-        // Assert
         assertNotEquals(person, personSameNameDiffAge);
         assertNotEquals(person, personSameAgeDiffName);
     }

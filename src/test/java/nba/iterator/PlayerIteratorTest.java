@@ -1,12 +1,12 @@
 package nba.iterator;
 
-import java.util.NoSuchElementException;
-import static org.junit.jupiter.api.Assertions.*;
-
 import nba.model.Player;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
+import java.util.NoSuchElementException;
+
+import static org.junit.jupiter.api.Assertions.*;
 
 class PlayerIteratorTest {
 
@@ -15,14 +15,11 @@ class PlayerIteratorTest {
         assertThrows(IllegalArgumentException.class, () -> new PlayerIterator(null));
     }
 
-
     @Test
     void shouldReturnFalseForHasNextWhenListIsEmpty() {
         PlayerIterator playerIterator = new PlayerIterator(List.of());
         assertFalse(playerIterator.hasNext());
     }
-
-
 
     @Test
     void shouldIterateOverPlayersInSequentialOrder() {
@@ -38,12 +35,19 @@ class PlayerIteratorTest {
         assertFalse(playerIterator.hasNext());
     }
 
-
-
     @Test
-    void shouldThrowNoSuchElementExceptionWhenNextCalledPastEnd() {
+    void shouldThrowNoSuchElementExceptionWhenListIsEmpty() {
         PlayerIterator playerIterator = new PlayerIterator(List.of());
         assertThrows(NoSuchElementException.class, () -> playerIterator.next());
     }
 
+    @Test
+    void shouldThrowNoSuchElementExceptionWhenIteratorIsExhausted() {
+        Player player = new Player("Luka Doncic", 27, "G", 20.0, 10.0, 10.0, 2.0, 1.0, 2.0, 46.0);
+        PlayerIterator playerIterator = new PlayerIterator(List.of(player));
+
+        playerIterator.next();
+
+        assertThrows(NoSuchElementException.class, () -> playerIterator.next());
+    }
 }

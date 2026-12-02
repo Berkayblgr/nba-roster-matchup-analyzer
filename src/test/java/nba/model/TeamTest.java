@@ -3,7 +3,6 @@ package nba.model;
 import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Test;
 
-
 class TeamTest {
 
     private Coach createDefaultCoach() {
@@ -11,6 +10,9 @@ class TeamTest {
     }
     private Team createDefaultTeam() {
         return new Team("Golden State Warriors", "GSW", createDefaultCoach());
+    }
+    private Player createDefaultPlayer() {
+        return new Player("Luka Doncic", 27, "G", 20.0, 10.0, 10.0, 2.0, 1.0, 2.0, 46.0);
     }
 
     @Test
@@ -25,8 +27,6 @@ class TeamTest {
         assertEquals(0, team.getLosses());
     }
 
-
-
     @Test
     void shouldTrimAndUppercaseAbbreviation() {
         Coach coach = createDefaultCoach();
@@ -35,20 +35,16 @@ class TeamTest {
         assertEquals("GSW", team.getAbbreviation());
     }
 
-
-
     @Test
     void shouldThrowExceptionWhenConstructorArgsAreInvalid() {
         assertThrows(IllegalArgumentException.class, () -> new Team(null, "GSW", createDefaultCoach()));
-        assertThrows(IllegalArgumentException.class, () -> new Team("Golden State Warriors", " ",  createDefaultCoach()));
+        assertThrows(IllegalArgumentException.class, () -> new Team("Golden State Warriors", " ", createDefaultCoach()));
         assertThrows(IllegalArgumentException.class, () -> new Team("Golden State Warriors", "GSW", null));
     }
 
-
-
     @Test
     void shouldAddPlayerToRoster() {
-        Player player = new Player("Luka Doncic", 27, "G", 20.0, 10.0, 10.0, 2.0, 1.0, 2.0, 46.0);
+        Player player = createDefaultPlayer();
         Team team = createDefaultTeam();
 
         team.addPlayer(player);
@@ -57,31 +53,24 @@ class TeamTest {
         assertTrue(team.getPlayers().contains(player));
     }
 
-
-
     @Test
     void shouldThrowExceptionWhenAddingNullOrDuplicatePlayer() {
-        Player player = new Player("Luka Doncic", 27, "G", 20.0, 10.0, 10.0, 2.0, 1.0, 2.0, 46.0);
+        Player player = createDefaultPlayer();
         Team team = createDefaultTeam();
 
         team.addPlayer(player);
 
         assertThrows(IllegalArgumentException.class, () -> team.addPlayer(null));
         assertThrows(IllegalArgumentException.class, () -> team.addPlayer(player));
-
     }
-
-
 
     @Test
     void shouldPreventExternalModificationOfRoster() {
-        Player player = new Player("Luka Doncic", 27, "G", 20.0, 10.0, 10.0, 2.0, 1.0, 2.0, 46.0);
+        Player player = createDefaultPlayer();
         Team team = createDefaultTeam();
 
         assertThrows(UnsupportedOperationException.class, () -> team.getPlayers().add(player));
     }
-
-
 
     @Test
     void shouldReturnZeroPowerWhenRosterIsEmpty() {
@@ -89,11 +78,9 @@ class TeamTest {
         assertEquals(0.0, team.calculateTeamPower(), 0.0001);
     }
 
-
-
     @Test
-    void shouldCalculateTeamPowerCorrectly() {
-        Player player = new Player("Luka Doncic", 27, "G", 20.0, 10.0, 10.0, 2.0, 1.0, 2.0, 46.0);
+    void shouldApplyNoRecordBonusForEvenRecord() {
+        Player player = createDefaultPlayer();
         Team team = createDefaultTeam();
 
         team.addPlayer(player);
@@ -103,14 +90,27 @@ class TeamTest {
         assertEquals(54.0, actualTeamPower, 0.0001);
     }
 
+    @Test
+    void shouldAddRecordBonusForWinningRecord() {
+        Player player = createDefaultPlayer();
+        Team team = createDefaultTeam();
 
+        team.addPlayer(player);
+        team.setRecord(6, 2);
+        double actualTeamPower = team.calculateTeamPower();
 
+        assertEquals(57.5, actualTeamPower, 0.0001);
+    }
 
+    @Test
+    void shouldSubtractRecordPenaltyForLosingRecord() {
+        Player player = createDefaultPlayer();
+        Team team = createDefaultTeam();
 
+        team.addPlayer(player);
+        team.setRecord(2, 6);
+        double actualTeamPower = team.calculateTeamPower();
 
-
-
-
-
-
+        assertEquals(50.5, actualTeamPower, 0.0001);
+    }
 }

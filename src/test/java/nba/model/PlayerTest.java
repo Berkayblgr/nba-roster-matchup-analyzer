@@ -12,10 +12,8 @@ class PlayerTest {
 
     @Test
     void shouldCreatePlayerWithValidStats() {
-        // Arrange
         Player player = createDefaultPlayer();
 
-        // Assert
         assertEquals("Luka Doncic", player.getName());
         assertEquals(27, player.getAge());
         assertEquals("G", player.getPosition());
@@ -30,37 +28,31 @@ class PlayerTest {
 
     @Test
     void shouldCalculateBaseImpactScoreAtLeagueAverageFgPct() {
-        // Arrange
         Player player = createDefaultPlayer();
 
-        // Act
         double actualImpact = player.calculateImpactScore();
 
-        // Assert
         assertEquals(49.0, actualImpact, 0.00001);
     }
 
     @Test
     void shouldAdjustImpactScoreBasedOnShootingEfficiency() {
-        // Arrange
         Player efficientPlayer = new Player("Tyrese Maxey", 25, "G", 20.0, 10.0, 10.0, 2.0, 1.0, 2.0, 56.0);
         Player averagePlayer = createDefaultPlayer();
         Player inefficientPlayer = new Player("Dennis Schröder", 33, "G", 20.0, 10.0, 10.0, 2.0, 1.0, 2.0, 36.0);
 
-        // Act
-        double efficientFgPct = efficientPlayer.calculateImpactScore();
-        double averageFgPct = averagePlayer.calculateImpactScore();
-        double inefficientFgPct = inefficientPlayer.calculateImpactScore();
+        double efficientImpact = efficientPlayer.calculateImpactScore();
+        double averageImpact = averagePlayer.calculateImpactScore();
+        double inefficientImpact = inefficientPlayer.calculateImpactScore();
 
-        // Assert
-        assertTrue(efficientFgPct > averageFgPct);
-        assertTrue(averageFgPct > inefficientFgPct);
+        assertTrue(efficientImpact > averageImpact);
+        assertTrue(averageImpact > inefficientImpact);
     }
 
     @Test
     void shouldThrowExceptionWhenStatIsNegative() {
-        // Arrange
         Player player = createDefaultPlayer();
+
         assertThrows(IllegalArgumentException.class, () -> player.setPpg(-1.0));
         assertThrows(IllegalArgumentException.class, () -> player.setRpg(-1.0));
         assertThrows(IllegalArgumentException.class, () -> player.setApg(-1.0));
@@ -71,26 +63,31 @@ class PlayerTest {
 
     @Test
     void shouldThrowExceptionWhenFgPctIsOutOfBounds() {
-        assertThrows(IllegalArgumentException.class, () -> new Player("Victor Wembanyama", 22, "C", 20, 10, 10, 2, 1, 2, -1.0));
-        assertThrows(IllegalArgumentException.class, () -> new Player("Victor Wembanyama", 22, "C", 20, 10, 10, 2, 1, 2, 101.0));
+        assertThrows(IllegalArgumentException.class, () -> new Player("Victor Wembanyama", 22, "C", 20, 10, 10, 2, 1, 2, -0.1));
+        assertThrows(IllegalArgumentException.class, () -> new Player("Victor Wembanyama", 22, "C", 20, 10, 10, 2, 1, 2, 100.1));
+    }
+
+    @Test
+    void shouldAcceptExactBoundaryValuesForFgPct() {
+        Player minFgPctPlayer = new Player("Luka Doncic", 27, "G", 20.0, 10.0, 10.0, 2.0, 1.0, 2.0, 0.0);
+        Player maxFgPctPlayer = new Player("Kyrie Irving", 27, "G", 20.0, 10.0, 10.0, 2.0, 1.0, 2.0, 100.0);
+
+        assertEquals(0.0, minFgPctPlayer.getFgPct(), 0.00001);
+        assertEquals(100.0, maxFgPctPlayer.getFgPct(), 0.00001);
     }
 
     @Test
     void shouldThrowExceptionWhenPositionIsNullOrBlank() {
-        assertThrows(IllegalArgumentException.class, () -> new Player("Cooper Flag", 20, null, 20, 10, 10, 2, 1, 2, 46 ));
-        assertThrows(IllegalArgumentException.class, () -> new Player("Cooper Flag", 20, "", 20, 10, 10, 2, 1, 2, 46 ));
+        assertThrows(IllegalArgumentException.class, () -> new Player("Cooper Flagg", 20, null, 20, 10, 10, 2, 1, 2, 46));
+        assertThrows(IllegalArgumentException.class, () -> new Player("Cooper Flagg", 20, "", 20, 10, 10, 2, 1, 2, 46));
     }
 
     @Test
     void shouldReturnFormattedRoleSummary() {
-        // Arrange
         Player player = createDefaultPlayer();
 
-        // Act
         String roleSummary = player.getRoleSummary();
 
-        // Assert
-        assertNotNull(roleSummary);
         assertTrue(roleSummary.startsWith("Player G"));
         assertTrue(roleSummary.contains("Impact Score:"));
     }
@@ -100,33 +97,10 @@ class PlayerTest {
         Player player = createDefaultPlayer();
         String str = player.toString();
 
-        assertNotNull(str);
         assertTrue(str.contains("Luka Doncic"));
         assertTrue(str.contains("Pos: G"));
         assertTrue(str.contains("PPG:"));
         assertTrue(str.contains("FG%:"));
         assertTrue(str.contains("Impact:"));
     }
-
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
