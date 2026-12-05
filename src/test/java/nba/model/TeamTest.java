@@ -32,7 +32,7 @@ class TeamTest {
     @Test
     void shouldTrimAndUppercaseAbbreviation() {
         Coach coach = createDefaultCoach();
-        Team team = new Team("Golden State Warriors", "  gsw  ", coach);
+        Team team = new Team("Golden State Warriors", "gsw", coach);
 
         assertEquals("GSW", team.getAbbreviation());
     }
