@@ -90,7 +90,6 @@ classDiagram
     Predictable <|.. RegularSeasonPredictor
     Predictable <|.. PlayoffPredictor
     Predictable ..> MatchPredictionResult : returns
-    Team ..> ScheduledMatch : referenced in
 ```
 
 ---
@@ -107,6 +106,17 @@ classDiagram
    - **Regular Season:** Applies a standard `+2.2` home-court rating bonus.
    - **Playoffs:** Amplifies the team's #1 star (`+0.35 * maxStarImpact`), coaching adjustments (`+0.50 * tacticalBonus`), and home-court intensity (`+3.2`).
    - Win probability is estimated via a Pythagorean-style exponent (`rating^2.8`) to model separation between contenders and rebuilding teams.
+
+---
+
+## Limitations & Roadmap
+
+The prediction model is a hand-tuned heuristic. Its constants (weights, home-court bonuses, exponent) are educated guesses and have **not yet been validated against real results**.
+
+- [ ] Backtesting: accuracy and Brier score against baselines such as "home team always wins" and "better record wins"
+- [ ] Elo-based predictor as an alternative strategy
+- [ ] Monte Carlo simulation of best-of-seven playoff series
+- [ ] Tests for `PlayoffPredictor` and `SimpleJsonParser`
 
 ---
 
@@ -230,7 +240,8 @@ nba-roster-matchup-analyzer/
                 │   ├── TeamTest.java
                 │   └── ScheduledMatchTest.java
                 └── prediction/
-                    └── MatchPredictionResultTest.java
+                    ├── MatchPredictionResultTest.java
+                    └── RegularSeasonPredictorTest.java
 ```
 
 ---
@@ -253,3 +264,9 @@ java -jar target/nba-roster-matchup-analyzer-1.0.0.jar
 1. Open the project folder in IntelliJ IDEA. It is detected as a Maven project via `pom.xml`.
 2. Open `src/main/java/Main.java` and click **Run (`▶`)**.
 3. To run the tests, right-click `src/test/java` and select **Run 'All Tests' (`▶▶`)**, or run `mvn test` from the Maven tool window.
+
+---
+
+## Author
+
+Berkay Bulgur, Computer Science student at Hochschule Landshut. Built as a hobby project to practice object-oriented design, testing and CI.
