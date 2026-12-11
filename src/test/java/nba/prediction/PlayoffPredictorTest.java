@@ -75,4 +75,32 @@ class PlayoffPredictorTest {
         assertTrue(result.getWinProbability() > 50);
     }
 
+    @Test
+    void shouldCalculateWinProbabilityUsingPythagoreanExpectation() {
+        Team lakers = createTeam("Los Angeles Lakers", "LAL", 10.0);
+        Team celtics = createTeam("Boston Celtics", "BOS", 10.0);
+
+        PlayoffPredictor predictor = new PlayoffPredictor();
+        MatchPredictionResult result = predictor.predictWinner(lakers, celtics);
+
+        // team power = 10 PPG + 5 coach bonus = 15.0; home team gets +3.2 home court bonus
+        double teamPower = 15.0;
+        double star = 10.0;
+        double coachBonus = 5.0;
+        double playoffPower = teamPower + (0.35 * star) + (0.5 * coachBonus);
+        double homeExp = Math.pow(playoffPower + 3.2, 2.8);
+        double awayExp = Math.pow(playoffPower, 2.8);
+        double expectedProbability = homeExp / (homeExp + awayExp) * 100.0;
+
+        assertEquals(expectedProbability, result.getWinProbability(), 0.0001);
+    }
+
+    @Test
+    void shouldReturnPredictorName() {
+        PlayoffPredictor predictor = new PlayoffPredictor();
+
+        assertEquals("Playoff Predictor", predictor.getPredictorName());
+    }
+
+
 }
