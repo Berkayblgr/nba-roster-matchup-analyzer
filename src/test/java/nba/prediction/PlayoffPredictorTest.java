@@ -19,6 +19,12 @@ class PlayoffPredictorTest {
         return team;
     }
 
+    private Team createTeamWithTurnoverPlayer(String name, String abbreviation) {
+        Team team = new Team(name, abbreviation, createDefaultCoach());
+        team.addPlayer(new Player("Turnover Player", 25, "G", 0.0, 0.0, 0.0, 0.0, 0.0, 10.0, 46.0));
+        return team;
+    }
+
     @Test
     void shouldThrowExceptionWhenTeamIsNull() {
         Team lakers = createTeam("Los Angeles Lakers", "LAL", 10.0);
@@ -102,5 +108,30 @@ class PlayoffPredictorTest {
         assertEquals("Playoff Predictor", predictor.getPredictorName());
     }
 
+    @Test
+    void shouldPredictTeamCorrectlyWhenOneTeamHasStarPlayer() {
+        Team lakers = createTeam("Los Angeles Lakers", "LAL", 20.0);
+        Team celtics = createTeam("Boston Celtics", "BOS", 10.0);
 
+        lakers.addPlayer(new Player("Average Player", 24, "G", 20, 0.0, 0.0, 0.0, 0.0, 0.0, 46.0));
+        celtics.addPlayer(new Player("Star Player", 28, "C", 30, 0.0, 0.0, 0.0, 0.0, 0.0, 46.0));
+
+        PlayoffPredictor predictor = new PlayoffPredictor();
+        MatchPredictionResult result = predictor.predictWinner(lakers, celtics);
+
+        assertSame(celtics, result.getPredictedWinner());
+        assertTrue(result.getWinProbability() > 50);
+    }
+
+    @Test
+    void shouldReturnValidProbabilityWhenTeamPowerIsNegative() {
+        Team lakers = createTeamWithTurnoverPlayer("Los Angeles Lakers", "LAL");
+        Team celtics = createTeamWithTurnoverPlayer("Boston Celtics", "BOS");
+
+        PlayoffPredictor predictor = new PlayoffPredictor();
+        MatchPredictionResult result = predictor.predictWinner(lakers, celtics);
+
+        assertSame(lakers, result.getPredictedWinner());
+        assertEquals(50.0, result.getWinProbability(), 0.0001);
+    }
 }
