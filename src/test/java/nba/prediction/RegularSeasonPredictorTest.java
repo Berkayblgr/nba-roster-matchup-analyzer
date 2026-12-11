@@ -22,6 +22,7 @@ class RegularSeasonPredictorTest {
     @Test
     void shouldThrowExceptionWhenTeamIsNull() {
         Team lakers = createTeam("Los Angeles Lakers", "LAL", 10.0);
+
         RegularSeasonPredictor predictor = new RegularSeasonPredictor();
 
         assertThrows(IllegalArgumentException.class, () -> predictor.predictWinner(null, lakers));
