@@ -116,7 +116,7 @@ The prediction model is a hand-tuned heuristic. Its constants (weights, home-cou
 - [ ] Backtesting: accuracy and Brier score against baselines such as "home team always wins" and "better record wins"
 - [ ] Elo-based predictor as an alternative strategy
 - [ ] Monte Carlo simulation of best-of-seven playoff series
-- [ ] Tests for `PlayoffPredictor` and `SimpleJsonParser`
+- [x] Unit tests for all model, prediction and parsing classes (JUnit 5, run in CI)
 
 ---
 
