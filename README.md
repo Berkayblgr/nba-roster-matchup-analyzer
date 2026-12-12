@@ -16,7 +16,7 @@ Built with pure Java (`java.net.http.HttpClient`, `CompletableFuture`, custom JS
 - **Strategy Pattern & Polymorphism (`nba.prediction`):** `Predictable` defines a common contract implemented by `RegularSeasonPredictor` and `PlayoffPredictor`, selected dynamically at runtime in `ConsoleMenu`.
 - **Modern Java Record & Timezone Conversion (`nba.model`, `nba.network`):** Immutable `ScheduledMatch` record represents daily games fetched from ESPN's live scoreboard, converting UTC tip-off times automatically to Berlin local time (CET/CEST) via `java.time`.
 - **Asynchronous Networking & Resilience (`nba.network`):** `NbaApiClient` dispatches non-blocking per-athlete HTTP requests concurrently via `CompletableFuture`, caches live `Team` instances in memory, and falls back to clearly labeled `[OFFLINE SAMPLE]` rosters and matchups if network connectivity is unavailable.
-- **Automated Unit Testing & CI (`src/test/java`):** JUnit 5 test suite run via Maven on every push with GitHub Actions, covering the `nba.model`, `nba.iterator`, and `nba.prediction` packages (constructor validation, boundary values, defensive copying immutability, custom iterator traversal, and rotational impact rating math).
+- **Automated Unit Testing & CI (`src/test/java`):** JUnit 5 test suite run via Maven on every push with GitHub Actions, covering the `nba.model`, `nba.iterator`, `nba.prediction`, and `nba.network` packages (constructor validation, boundary values, defensive copying immutability, custom iterator traversal, and rotational impact rating math).
 
 ```mermaid
 classDiagram
@@ -239,9 +239,13 @@ nba-roster-matchup-analyzer/
                 │   ├── CoachTest.java
                 │   ├── TeamTest.java
                 │   └── ScheduledMatchTest.java
+                ├── network/
+                │   ├── NbaApiClientTest.java
+                │   └── SimpleJsonParserTest.java
                 └── prediction/
                     ├── MatchPredictionResultTest.java
-                    └── RegularSeasonPredictorTest.java
+                    ├── RegularSeasonPredictorTest.java
+                    └── PlayoffPredictorTest.java
 ```
 
 ---
