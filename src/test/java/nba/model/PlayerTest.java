@@ -103,4 +103,18 @@ class PlayerTest {
         assertTrue(str.contains("FG%:"));
         assertTrue(str.contains("Impact:"));
     }
+
+    @Test
+    void shouldThrowExceptionWhenStatIsNaN() {
+        assertThrows(IllegalArgumentException.class,
+                () -> new Player("Test Player", 25, "G", Double.NaN, 0.0, 0.0, 0.0, 0.0, 0.0, 46.0));
+        assertThrows(IllegalArgumentException.class,
+                () -> new Player("Test Player", 25, "G", 0.0, 0.0, 0.0, 0.0, 0.0, Double.NaN, 46.0));
+    }
+
+    @Test
+    void shouldThrowExceptionWhenFgPctIsNaN() {
+        assertThrows(IllegalArgumentException.class,
+                () -> new Player("Test Player", 25, "G", 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, Double.NaN));
+    }
 }
