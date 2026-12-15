@@ -161,4 +161,31 @@ class TeamTest {
         assertThrows(IllegalArgumentException.class, () -> team.setRecord(-1, 0));
         assertThrows(IllegalArgumentException.class, () -> team.setRecord(0, -1));
     }
+
+    @Test
+    void shouldBeEqualWhenNameAndAbbreviationAreSame() {
+        Team team1 = new Team("Golden State Warriors", "GSW", createDefaultCoach());
+        Team team2 = new Team("Golden State Warriors", "GSW", createDefaultCoach());
+
+        assertEquals(team1, team2);
+        assertEquals(team1.hashCode(), team2.hashCode());
+    }
+
+    @Test
+    void shouldNotBeEqualWhenNameOrAbbreviationDiffers() {
+        Team team = new Team("Golden State Warriors", "GSW", createDefaultCoach());
+        Team sameNameDiffAbbreviation = new Team("Golden State Warriors", "GS", createDefaultCoach());
+        Team sameAbbreviationDiffName = new Team("Boston Celtics", "GSW", createDefaultCoach());
+
+        assertNotEquals(team, sameNameDiffAbbreviation);
+        assertNotEquals(team, sameAbbreviationDiffName);
+    }
+
+    @Test
+    void shouldNotBeEqualToNullOrDifferentType() {
+        Team team = createDefaultTeam();
+
+        assertFalse(team.equals(null));
+        assertFalse(team.equals("Golden State Warriors"));
+    }
 }
