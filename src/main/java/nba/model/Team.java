@@ -85,10 +85,11 @@ public class Team implements Iterable<Player> {
      * @param losses    number of losses
      */
     public void setRecord(int wins, int losses) {
-        if (wins >= 0 && losses >= 0) {
-            this.wins = wins;
-            this.losses = losses;
+        if (wins < 0 || losses < 0) {
+            throw new IllegalArgumentException("wins or losses cannot be negative");
         }
+        this.wins = wins;
+        this.losses = losses;
     }
 
     /**

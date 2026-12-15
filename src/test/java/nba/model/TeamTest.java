@@ -153,4 +153,12 @@ class TeamTest {
 
         assertEquals(powerWithEightPlayers, powerWithNinePlayers, 0.00001);
     }
+
+    @Test
+    void shouldThrowExceptionWhenWinsOrLosesAreNegative() {
+        Team team = createDefaultTeam();
+
+        assertThrows(IllegalArgumentException.class, () -> team.setRecord(-1, 0));
+        assertThrows(IllegalArgumentException.class, () -> team.setRecord(0, -1));
+    }
 }
