@@ -72,4 +72,12 @@ class PersonTest {
         assertNotEquals(person, personSameNameDiffAge);
         assertNotEquals(person, personSameAgeDiffName);
     }
+
+    @Test
+    void shouldNotBeEqualToNullOrDifferentType() {
+        Person person = new TestPerson("Test Person", 24);
+
+        assertFalse(person.equals(null));
+        assertFalse(person.equals("Test Person"));
+    }
 }
