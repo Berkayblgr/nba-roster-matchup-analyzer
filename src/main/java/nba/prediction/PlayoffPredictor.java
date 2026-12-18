@@ -2,6 +2,7 @@ package nba.prediction;
 
 import nba.model.Team;
 import nba.model.Player;
+import java.util.Locale;
 
 /**
  * Playoff prediction engine implementing {@link Predictable}.
@@ -74,7 +75,7 @@ public class PlayoffPredictor implements Predictable{
             winProbability = (awayExp / totalExp) * 100.0;
         }
 
-        String summary = String.format("%s (Home, +Playoff Star/Coach/Court Bonus): %.2f rating vs %s (Away, +Star/Coach Bonus): %.2f rating",
+        String summary = String.format(Locale.US, "%s (Home, +Playoff Star/Coach/Court Bonus): %.2f rating vs %s (Away, +Star/Coach Bonus): %.2f rating",
                 homeTeam.getAbbreviation(), homeScore, awayTeam.getAbbreviation(), awayScore);
 
         return new MatchPredictionResult(winner, winProbability, summary);

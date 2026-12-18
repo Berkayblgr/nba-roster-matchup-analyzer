@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Iterator;
 import java.util.Comparator;
+import java.util.Locale;
 
 /**
  * Represents an NBA franchise team consisting of a head coach and an active roster.
@@ -152,7 +153,7 @@ public class Team implements Iterable<Player> {
 
     @Override
     public String toString() {
-        return String.format("%s [%s] (%d-%d) | Coach: %s | Players: %d | Power: %.2f",
+        return String.format(Locale.US, "%s [%s] (%d-%d) | Coach: %s | Players: %d | Power: %.2f",
                 name, abbreviation, wins, losses, coach.getName(), roster.size(), calculateTeamPower());
     }
 

@@ -1,6 +1,7 @@
 package nba.prediction;
 
 import nba.model.Team;
+import java.util.Locale;
 
 /**
  * Immutable value object encapsulating the outcome of a simulated NBA match prediction.
@@ -45,6 +46,6 @@ public class MatchPredictionResult {
 
     @Override
     public String toString() {
-        return String.format("Predicted Winner : %s [%s] (Win Probability: %.1f%%)%nPower Breakdown  : %s",
+        return String.format(Locale.US, "Predicted Winner : %s [%s] (Win Probability: %.1f%%)%nPower Breakdown  : %s",
                 predictedWinner.getName(), predictedWinner.getAbbreviation(), winProbability, analysisSummary);    }
 }

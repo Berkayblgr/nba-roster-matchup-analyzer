@@ -1,5 +1,7 @@
 package nba.model;
 
+import java.util.Locale;
+
 /**
  * Represents a team's Head Coach, contributing a tactical style and power bonus to the team's rating.
  */
@@ -50,10 +52,10 @@ public class Coach extends Person {
 
     @Override
     public String getRoleSummary() {
-        return String.format("Head Coach: %s | Tactical Bonus: +%.1f", tacticalStyle, tacticalBonus);
+        return String.format(Locale.US, "Head Coach: %s | Tactical Bonus: +%.1f", tacticalStyle, tacticalBonus);
     }
     @Override
     public String toString() {
-        return String.format("%s | Style: %s | Bonus: +%.1f", super.toString(), tacticalStyle, tacticalBonus);
+        return String.format(Locale.US, "%s | Style: %s | Bonus: +%.1f", super.toString(), tacticalStyle, tacticalBonus);
     }
 }

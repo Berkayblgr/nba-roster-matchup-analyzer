@@ -2,6 +2,7 @@ package nba.model;
 
 import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Test;
+import java.util.Locale;
 
 class TeamTest {
 
@@ -187,5 +188,20 @@ class TeamTest {
 
         assertFalse(team.equals(null));
         assertFalse(team.equals("Golden State Warriors"));
+    }
+
+    @Test
+    void shouldFormatTeamPowerWithDotRegardlessOfLocale() {
+        Locale original = Locale.getDefault();
+        Locale.setDefault(Locale.GERMANY);
+
+        try {
+            Team team = createDefaultTeam();
+            team.addPlayer(new Player("Test Player", 25, "G", 10.0, 0.0, 0.0, 0.0, 0.0, 0.0, 46.0));
+
+            assertTrue(team.toString().contains("Power: 15.00"));
+        } finally {
+            Locale.setDefault(original);
+        }
     }
 }

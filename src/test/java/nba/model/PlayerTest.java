@@ -1,6 +1,7 @@
 package nba.model;
 
 import org.junit.jupiter.api.Test;
+import java.util.Locale;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -116,5 +117,20 @@ class PlayerTest {
     void shouldThrowExceptionWhenFgPctIsNaN() {
         assertThrows(IllegalArgumentException.class,
                 () -> new Player("Test Player", 25, "G", 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, Double.NaN));
+    }
+
+    @Test
+    void shouldFormatPlayerStatsWithDotRegardlessOfLocale() {
+        Locale original = Locale.getDefault();
+        Locale.setDefault(Locale.GERMANY);
+
+        try {
+            Player player = new Player("Test Player", 25, "G", 25.5, 0.0, 0.0, 0.0, 0.0, 0.0, 46.0);
+
+            assertTrue(player.toString().contains("PPG: 25.5"));
+            assertTrue(player.getRoleSummary().contains("Impact Score: 25.50"));
+        } finally {
+            Locale.setDefault(original);
+        }
     }
 }

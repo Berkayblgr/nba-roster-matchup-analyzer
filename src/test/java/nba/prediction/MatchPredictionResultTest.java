@@ -3,6 +3,7 @@ package nba.prediction;
 import nba.model.Coach;
 import nba.model.Team;
 import org.junit.jupiter.api.Test;
+import java.util.Locale;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -58,5 +59,19 @@ class MatchPredictionResultTest {
     void shouldThrowExceptionWhenAnalysisSummaryIsNullOrBlank() {
         assertThrows(IllegalArgumentException.class, () -> new MatchPredictionResult(createDefaultTeam(), 40.0, null));
         assertThrows(IllegalArgumentException.class, () -> new MatchPredictionResult(createDefaultTeam(), 40.0, " "));
+    }
+
+    @Test
+    void shouldFormatProbabilityWithDotRegardlessOfLocale() {
+        Locale original = Locale.getDefault();
+        Locale.setDefault(Locale.GERMANY);
+
+        try {
+            MatchPredictionResult result = new MatchPredictionResult(createDefaultTeam(), 62.5, "summary");
+
+            assertTrue(result.toString().contains("62.5%"));
+        } finally {
+            Locale.setDefault(original);
+        }
     }
 }

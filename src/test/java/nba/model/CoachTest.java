@@ -2,6 +2,7 @@ package nba.model;
 
 import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Test;
+import java.util.Locale;
 
 class CoachTest {
 
@@ -67,5 +68,20 @@ class CoachTest {
         assertTrue(coachDetails.contains("Steve Kerr"));
         assertTrue(coachDetails.contains("Motion Offense"));
         assertTrue(coachDetails.contains("Bonus: "));
+    }
+
+    @Test
+    void shouldFormatTacticalBonusWithDotRegardlessOfLocale() {
+        Locale original = Locale.getDefault();
+        Locale.setDefault(Locale.GERMANY);
+
+        try {
+            Coach coach = new Coach("Steve Kerr", 59, "Motion Offense", 7.5);
+
+            assertTrue(coach.getRoleSummary().contains("+7.5"));
+            assertTrue(coach.toString().contains("+7.5"));
+        } finally {
+            Locale.setDefault(original);
+        }
     }
 }

@@ -4,6 +4,7 @@ import nba.model.Coach;
 import nba.model.Player;
 import nba.model.Team;
 import org.junit.jupiter.api.Test;
+import java.util.Locale;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -96,5 +97,23 @@ class RegularSeasonPredictorTest {
         RegularSeasonPredictor predictor = new RegularSeasonPredictor();
 
         assertEquals("Regular Season Predictor", predictor.getPredictorName());
+    }
+
+    @Test
+    void shouldFormatSummaryWithDotRegardlessOfLocale() {
+        Locale original = Locale.getDefault();
+        Locale.setDefault(Locale.GERMANY);
+
+        try {
+            Team lakers = createTeam("Los Angeles Lakers", "LAL", 10.0);
+            Team celtics = createTeam("Boston Celtics", "BOS", 10.0);
+
+            MatchPredictionResult result = new RegularSeasonPredictor().predictWinner(lakers, celtics);
+
+            assertTrue(result.getAnalysisSummary().contains("+2.2 Court Bonus"));
+            assertTrue(result.getAnalysisSummary().contains("17.20 rating"));
+        } finally {
+            Locale.setDefault(original);
+        }
     }
 }

@@ -1,6 +1,7 @@
 package nba.prediction;
 
 import nba.model.Team;
+import java.util.Locale;
 
 /**
  * Regular season prediction engine implementing {@link Predictable}.
@@ -52,7 +53,7 @@ public class RegularSeasonPredictor implements Predictable{
             winProbability = (awayExp / totalExp) * 100.0;
         }
 
-        String summary = String.format("%s (Home, +%.1f Court Bonus): %.2f rating vs %s (Away): %.2f rating",
+        String summary = String.format(Locale.US, "%s (Home, +%.1f Court Bonus): %.2f rating vs %s (Away): %.2f rating",
                 homeTeam.getAbbreviation(), HOME_COURT_BONUS, homeScore, awayTeam.getAbbreviation(), awayScore);
 
         return new MatchPredictionResult(winner, winProbability, summary);

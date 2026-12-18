@@ -1,5 +1,7 @@
 package nba.model;
 
+import java.util.Locale;
+
 /**
  * Represents an active NBA basketball player with per-game box-score statistics
  * and advanced impact score calculations.
@@ -139,12 +141,12 @@ public class Player extends Person {
 
     @Override
     public String getRoleSummary() {
-        return String.format("Player %s | Impact Score: %.2f", position, calculateImpactScore());
+        return String.format(Locale.US, "Player %s | Impact Score: %.2f", position, calculateImpactScore());
     }
 
     @Override
     public String toString() {
-        return String.format("%s | Pos: %s | PPG: %.1f | FG%%: %.1f%% | RPG: %.1f | APG: %.1f | SPG: %.1f | BPG: %.1f | TOPG: %.1f | Impact: %.2f",
+        return String.format(Locale.US, "%s | Pos: %s | PPG: %.1f | FG%%: %.1f%% | RPG: %.1f | APG: %.1f | SPG: %.1f | BPG: %.1f | TOPG: %.1f | Impact: %.2f",
                 super.toString(), position, ppg, fgPct, rpg, apg, spg, bpg, topg, calculateImpactScore());
     }
 }
